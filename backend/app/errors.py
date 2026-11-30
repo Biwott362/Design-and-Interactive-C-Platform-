@@ -7,10 +7,13 @@ from werkzeug.exceptions import HTTPException
 def register_error_handlers(app):
     @app.errorhandler(HTTPException)
     def handle_http_error(error):
-        response = jsonify(
+        # Start from Werkzeug's response to keep headers such as Allow on 405 errors.
+        response = error.get_response()
+        response.data = jsonify(
             {"error": {"code": error.code, "name": error.name, "message": error.description}}
-        )
-        return response, error.code
+        ).get_data()
+        response.content_type = "application/json"
+        return response
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(error):

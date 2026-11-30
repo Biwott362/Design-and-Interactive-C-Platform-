@@ -30,3 +30,10 @@ def test_unknown_route_returns_json_404(client):
     response = client.get("/api/does-not-exist")
     assert response.status_code == 404
     assert response.get_json()["error"]["code"] == 404
+
+
+def test_method_not_allowed_keeps_allow_header(client):
+    response = client.post("/api/health")
+    assert response.status_code == 405
+    assert "GET" in response.headers["Allow"]
+    assert response.get_json()["error"]["code"] == 405
