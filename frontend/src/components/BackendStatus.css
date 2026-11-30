@@ -1,0 +1,66 @@
+.status-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.75rem;
+  border: 1px solid var(--color-border);
+  border-left-width: 6px;
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.status-card--loading { border-left-color: #94a3b8; }
+.status-card--ok { border-left-color: var(--color-success); }
+.status-card--degraded { border-left-color: var(--color-warning); }
+.status-card--error { border-left-color: var(--color-danger); }
+
+.status-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.status-card__message {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.status-indicator {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.status-card--ok .status-indicator { background: var(--color-success); }
+.status-card--degraded .status-indicator { background: var(--color-warning); }
+.status-card--error .status-indicator { background: var(--color-danger); }
+
+.status-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+}
+
+.status-details dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.status-card__hint {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-muted);
+}

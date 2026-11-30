@@ -1,0 +1,1043 @@
+{
+  "visualizer": {
+    "title": "How variables store and change values",
+    "code": [
+      "int age = 20;",
+      "double height = 1.65;",
+      "char grade = 'A';",
+      "bool isStudent = true;",
+      "",
+      "age = 21;"
+    ],
+    "steps": [
+      {
+        "line": 1,
+        "action": "declare",
+        "name": "age",
+        "type": "int",
+        "value": "20",
+        "explanation": "A new variable named age is created. Its type is int, so it stores whole numbers in a box of about 4 bytes. It is initialized with 20."
+      },
+      {
+        "line": 2,
+        "action": "declare",
+        "name": "height",
+        "type": "double",
+        "value": "1.65",
+        "explanation": "height is created as a double, an 8-byte box for decimal numbers. It holds 1.65."
+      },
+      {
+        "line": 3,
+        "action": "declare",
+        "name": "grade",
+        "type": "char",
+        "value": "'A'",
+        "explanation": "grade is a char, a 1-byte box that holds a single character. It holds 'A'."
+      },
+      {
+        "line": 4,
+        "action": "declare",
+        "name": "isStudent",
+        "type": "bool",
+        "value": "true",
+        "explanation": "isStudent is a bool. It can only hold true or false, and starts as true."
+      },
+      {
+        "line": 6,
+        "action": "assign",
+        "name": "age",
+        "value": "21",
+        "explanation": "age is assigned a new value. 21 replaces 20 in the same box: the variable's name and type do not change, only its value."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "slug": "introduction",
+      "title": "Introduction to variables",
+      "explanation": [
+        "A variable is a named storage location in the computer's memory. It holds a value that your program can read and change while it runs.",
+        "Think of a variable as a labelled box. The label is the variable's name, the kind of box is its data type, and whatever is inside is its value.",
+        "C++ is a statically typed language: every variable has a data type that is fixed when it is declared, and it can only hold values of that type."
+      ],
+      "syntax": "type name = value;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age = 20;\n    cout << \"Age: \" << age << endl;\n    return 0;\n}",
+        "output": "Age: 20",
+        "explanation": [
+          "int age = 20; creates a variable named age that can hold whole numbers and stores 20 in it.",
+          "cout << age reads the current value of age from memory and prints it, so the program displays Age: 20."
+        ]
+      },
+      "visual": {
+        "code": [
+          "int age = 20;",
+          "cout << \"Age: \" << age;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "age",
+            "type": "int",
+            "value": "20",
+            "explanation": "A storage box labelled age is created in memory. Its type is int, so it can only hold whole numbers. It starts with the value 20."
+          },
+          {
+            "line": 2,
+            "action": "output",
+            "text": "Age: 20",
+            "explanation": "cout reads the value stored in age (20) and prints it after the text \"Age: \"."
+          }
+        ]
+      },
+      "practice": {
+        "question": "Which statement best describes a variable?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A named storage location in memory that holds a value"
+          },
+          {
+            "id": "b",
+            "text": "A command that prints text to the screen"
+          },
+          {
+            "id": "c",
+            "text": "A file that contains C++ source code"
+          },
+          {
+            "id": "d",
+            "text": "A value that can never change"
+          }
+        ],
+        "answer": "a",
+        "explanation": "A variable is a named location in memory that stores a value. Printing is done with cout, and a value that can never change is a constant (declared with const)."
+      }
+    },
+    {
+      "slug": "declaration",
+      "title": "Variable declaration",
+      "explanation": [
+        "Declaring a variable tells the compiler its name and its data type, so that memory of the right size can be reserved for it.",
+        "A declaration ends with a semicolon. You can declare several variables of the same type in one statement by separating their names with commas.",
+        "Names may contain letters, digits and underscores, but must not start with a digit, must not contain spaces and must not be a C++ keyword such as int or return. Names are case-sensitive: score and Score are different variables."
+      ],
+      "syntax": "type variableName;\ntype first, second, third;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int quantity;           // declared, no value yet\n    double price, total;    // two doubles in one declaration\n    quantity = 3;\n    price = 2.5;\n    total = quantity * price;\n    cout << \"Total: \" << total << endl;\n    return 0;\n}",
+        "output": "Total: 7.5",
+        "explanation": [
+          "quantity, price and total are declared first without values, and are given values later with assignments.",
+          "total = quantity * price; calculates 3 * 2.5 = 7.5, so the program prints Total: 7.5.",
+          "Reading a local variable before it has been given a value is a bug: its contents are indeterminate, often called a garbage value."
+        ]
+      },
+      "visual": {
+        "code": [
+          "int quantity;",
+          "quantity = 3;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "quantity",
+            "type": "int",
+            "value": null,
+            "explanation": "Memory is reserved for an int called quantity. It has not been given a value, so its contents are indeterminate (shown as ?). Reading it now would be a bug."
+          },
+          {
+            "line": 2,
+            "action": "assign",
+            "name": "quantity",
+            "value": "3",
+            "explanation": "The assignment stores 3 in quantity. It now has a known value that is safe to use."
+          }
+        ]
+      },
+      "practice": {
+        "question": "Which of these is a valid variable declaration?",
+        "options": [
+          {
+            "id": "a",
+            "text": "int 2ndPlace;"
+          },
+          {
+            "id": "b",
+            "text": "int second_place;"
+          },
+          {
+            "id": "c",
+            "text": "int return;"
+          },
+          {
+            "id": "d",
+            "text": "int second place;"
+          }
+        ],
+        "answer": "b",
+        "explanation": "second_place uses only letters and an underscore, so it is valid. 2ndPlace starts with a digit, return is a C++ keyword, and second place contains a space."
+      }
+    },
+    {
+      "slug": "initialization",
+      "title": "Variable initialization",
+      "explanation": [
+        "Initialization means giving a variable its first value at the same moment it is declared.",
+        "Initializing every variable is good practice because it guarantees the variable never holds an indeterminate value.",
+        "C++ offers copy initialization with = and brace initialization with { }. Brace initialization rejects narrowing conversions, such as putting 2.5 into an int, so the compiler reports an error instead of silently losing data."
+      ],
+      "syntax": "type name = value;   // copy initialization\ntype name{value};    // brace initialization",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int lives = 3;\n    int level{1};\n    double speed = 4.5;\n    cout << lives << \" \" << level << \" \" << speed << endl;\n    return 0;\n}",
+        "output": "3 1 4.5",
+        "explanation": [
+          "lives is initialized with =, level with braces and speed with =. All three have known values from the moment they exist.",
+          "The cout statement prints the three values separated by spaces: 3 1 4.5."
+        ]
+      },
+      "visual": {
+        "code": [
+          "int lives = 3;",
+          "int level{1};",
+          "double speed = 4.5;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "lives",
+            "type": "int",
+            "value": "3",
+            "explanation": "lives is declared and initialized in one statement, so it holds 3 immediately."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "level",
+            "type": "int",
+            "value": "1",
+            "explanation": "Brace initialization works the same way: level is created holding 1."
+          },
+          {
+            "line": 3,
+            "action": "declare",
+            "name": "speed",
+            "type": "double",
+            "value": "4.5",
+            "explanation": "speed is a double, so its box can hold a fractional value. It starts at 4.5."
+          }
+        ]
+      },
+      "practice": {
+        "question": "What happens when you compile int count{2.5};?",
+        "options": [
+          {
+            "id": "a",
+            "text": "count stores 2.5"
+          },
+          {
+            "id": "b",
+            "text": "count stores 2"
+          },
+          {
+            "id": "c",
+            "text": "The compiler reports an error, because brace initialization does not allow narrowing"
+          },
+          {
+            "id": "d",
+            "text": "count stores 3"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Converting 2.5 to an int would lose the .5, which is a narrowing conversion. Brace initialization forbids narrowing, so the compiler reports an error. With int count = 2.5; the value would be truncated to 2 instead."
+      }
+    },
+    {
+      "slug": "assignment",
+      "title": "Assigning and updating values",
+      "explanation": [
+        "Once a variable exists, the assignment operator = stores a new value in it. The old value is replaced and cannot be recovered.",
+        "The right-hand side is evaluated first, so score = score + 5; reads the current value of score, adds 5 and stores the result back in score.",
+        "Compound assignment operators are shortcuts: score += 2; means score = score + 2;. The increment operator score++ adds 1.",
+        "In C++, a single = means assignment, not equality. To compare two values you use ==."
+      ],
+      "syntax": "name = newValue;\nname = name + 5;\nname += 2;\nname++;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int score = 10;\n    score = score + 5;\n    score += 2;\n    score++;\n    cout << \"Score: \" << score << endl;\n    return 0;\n}",
+        "output": "Score: 18",
+        "explanation": [
+          "score starts at 10. score + 5 gives 15, += 2 gives 17 and ++ gives 18.",
+          "Each statement overwrites the previous value, so only 18 is left when cout prints Score: 18."
+        ]
+      },
+      "visual": {
+        "code": [
+          "int score = 10;",
+          "score = score + 5;",
+          "score += 2;",
+          "score++;",
+          "cout << \"Score: \" << score;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "score",
+            "type": "int",
+            "value": "10",
+            "explanation": "score is created and initialized with 10."
+          },
+          {
+            "line": 2,
+            "action": "assign",
+            "name": "score",
+            "value": "15",
+            "explanation": "The right-hand side is evaluated first: 10 + 5 = 15. The result replaces the old value."
+          },
+          {
+            "line": 3,
+            "action": "assign",
+            "name": "score",
+            "value": "17",
+            "explanation": "score += 2 is shorthand for score = score + 2, so 15 becomes 17."
+          },
+          {
+            "line": 4,
+            "action": "assign",
+            "name": "score",
+            "value": "18",
+            "explanation": "score++ adds 1, so 17 becomes 18."
+          },
+          {
+            "line": 5,
+            "action": "output",
+            "text": "Score: 18",
+            "explanation": "cout prints the current value, 18. The earlier values 10, 15 and 17 no longer exist."
+          }
+        ]
+      },
+      "practice": {
+        "question": "int x = 4;\nx = x * 3;\nx -= 2;\nWhat is the value of x after these statements?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "14"
+          }
+        ],
+        "answer": "a",
+        "explanation": "x starts at 4. x * 3 gives 12, which replaces 4. x -= 2 subtracts 2, leaving 10."
+      }
+    },
+    {
+      "slug": "int",
+      "title": "Data type: int",
+      "explanation": [
+        "int stores whole numbers (integers) such as -7, 0 and 2026. It cannot store a fractional part.",
+        "On most modern systems an int uses 4 bytes and can hold values from about -2.1 billion to 2.1 billion.",
+        "Dividing one int by another performs integer division: the fractional part is discarded, so 7 / 2 is 3. The % operator gives the remainder, so 7 % 2 is 1."
+      ],
+      "syntax": "int name = wholeNumber;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sweets = 7;\n    int children = 2;\n    int each = sweets / children;\n    int left = sweets % children;\n    cout << each << \" each, \" << left << \" left over\" << endl;\n    return 0;\n}",
+        "output": "3 each, 1 left over",
+        "explanation": [
+          "sweets / children is 7 / 2. Both operands are int, so the result is 3 and the .5 is discarded.",
+          "sweets % children gives the remainder of 7 divided by 2, which is 1."
+        ]
+      },
+      "visual": {
+        "code": [
+          "int sweets = 7;",
+          "int children = 2;",
+          "int each = sweets / children;",
+          "int left = sweets % children;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "sweets",
+            "type": "int",
+            "value": "7",
+            "explanation": "sweets is an int holding the whole number 7."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "children",
+            "type": "int",
+            "value": "2",
+            "explanation": "children is an int holding 2."
+          },
+          {
+            "line": 3,
+            "action": "declare",
+            "name": "each",
+            "type": "int",
+            "value": "3",
+            "explanation": "7 / 2 uses integer division because both values are int. The exact answer 3.5 is cut down to 3."
+          },
+          {
+            "line": 4,
+            "action": "declare",
+            "name": "left",
+            "type": "int",
+            "value": "1",
+            "explanation": "7 % 2 is the remainder after dividing 7 by 2, which is 1."
+          }
+        ]
+      },
+      "practice": {
+        "question": "What value does int result = 9 / 4; store in result?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2.25"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "3"
+          },
+          {
+            "id": "d",
+            "text": "1"
+          }
+        ],
+        "answer": "b",
+        "explanation": "9 and 4 are both int, so integer division is used: 9 / 4 is 2 with the fractional part discarded. 1 would be the remainder (9 % 4)."
+      }
+    },
+    {
+      "slug": "float",
+      "title": "Data type: float",
+      "explanation": [
+        "float stores numbers with a fractional part (floating-point numbers) using single precision.",
+        "A float typically uses 4 bytes and is accurate to about 6 to 7 significant digits, so very precise values may be slightly rounded.",
+        "A decimal literal such as 9.99 is a double by default. Adding the suffix f, as in 9.99f, makes it a float literal."
+      ],
+      "syntax": "float name = 9.99f;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    float price = 9.99f;\n    float discount = 0.5f;\n    float finalPrice = price - discount;\n    cout << \"Final price: \" << finalPrice << endl;\n    return 0;\n}",
+        "output": "Final price: 9.49",
+        "explanation": [
+          "price and discount are float variables initialized with float literals (note the f suffix).",
+          "finalPrice stores 9.99 - 0.5 = 9.49, which cout prints."
+        ]
+      },
+      "visual": {
+        "code": [
+          "float price = 9.99f;",
+          "float discount = 0.5f;",
+          "float finalPrice = price - discount;",
+          "cout << \"Final price: \" << finalPrice;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "price",
+            "type": "float",
+            "value": "9.99",
+            "explanation": "price is a float. The f suffix makes 9.99f a float literal."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "discount",
+            "type": "float",
+            "value": "0.5",
+            "explanation": "discount is another float, holding 0.5."
+          },
+          {
+            "line": 3,
+            "action": "declare",
+            "name": "finalPrice",
+            "type": "float",
+            "value": "9.49",
+            "explanation": "price - discount is 9.99 - 0.5 = 9.49, stored in finalPrice."
+          },
+          {
+            "line": 4,
+            "action": "output",
+            "text": "Final price: 9.49",
+            "explanation": "cout prints the value of finalPrice."
+          }
+        ]
+      },
+      "practice": {
+        "question": "Which line correctly initializes a float with a float literal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "float temp = 36.6f;"
+          },
+          {
+            "id": "b",
+            "text": "float temp = \"36.6\";"
+          },
+          {
+            "id": "c",
+            "text": "float temp = '36.6';"
+          },
+          {
+            "id": "d",
+            "text": "float temp = 36,6;"
+          }
+        ],
+        "answer": "a",
+        "explanation": "36.6f is a float literal. \"36.6\" is a string, '36.6' is not a valid single character, and C++ uses a dot, not a comma, as the decimal point."
+      }
+    },
+    {
+      "slug": "double",
+      "title": "Data type: double",
+      "explanation": [
+        "double also stores floating-point numbers, but with double precision.",
+        "A double typically uses 8 bytes and is accurate to about 15 to 16 significant digits. It is the usual choice for decimal values in C++.",
+        "If you divide two int values and store the result in a double, integer division still happens first. Make at least one operand a double, for example 7.0 / 2, to get 3.5."
+      ],
+      "syntax": "double name = 3.14159;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double radius = 2.0;\n    double pi = 3.14159;\n    double area = pi * radius * radius;\n    cout << \"Area: \" << area << endl;\n    return 0;\n}",
+        "output": "Area: 12.5664",
+        "explanation": [
+          "area stores 3.14159 * 2.0 * 2.0 = 12.56636.",
+          "By default cout shows 6 significant digits, so it prints 12.5664. The variable itself still holds the more precise value."
+        ]
+      },
+      "visual": {
+        "code": [
+          "double radius = 2.0;",
+          "double pi = 3.14159;",
+          "double area = pi * radius * radius;",
+          "cout << \"Area: \" << area;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "radius",
+            "type": "double",
+            "value": "2.0",
+            "explanation": "radius is a double holding 2.0."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "pi",
+            "type": "double",
+            "value": "3.14159",
+            "explanation": "pi is a double. Decimal literals without a suffix are double by default."
+          },
+          {
+            "line": 3,
+            "action": "declare",
+            "name": "area",
+            "type": "double",
+            "value": "12.56636",
+            "explanation": "pi * radius * radius = 3.14159 * 2.0 * 2.0 = 12.56636."
+          },
+          {
+            "line": 4,
+            "action": "output",
+            "text": "Area: 12.5664",
+            "explanation": "cout shows 6 significant digits by default, so 12.56636 is displayed as 12.5664."
+          }
+        ]
+      },
+      "practice": {
+        "question": "What does double avg = 7 / 2; store in avg?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3.5"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "It causes a compile error"
+          }
+        ],
+        "answer": "b",
+        "explanation": "7 and 2 are both int, so 7 / 2 is calculated with integer division and gives 3 before it is stored in the double. Writing 7.0 / 2 would give 3.5."
+      }
+    },
+    {
+      "slug": "char",
+      "title": "Data type: char",
+      "explanation": [
+        "char stores a single character, such as a letter, a digit or a symbol. It uses 1 byte.",
+        "Character literals are written in single quotes: 'A'. Double quotes, as in \"A\", create a string literal, which is a different type.",
+        "Internally a char stores a small integer code. In ASCII the character 'A' has the code 65."
+      ],
+      "syntax": "char name = 'A';",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'B';\n    cout << \"Grade: \" << grade << endl;\n    grade = 'A';\n    cout << \"Improved grade: \" << grade << endl;\n    return 0;\n}",
+        "output": "Grade: B\nImproved grade: A",
+        "explanation": [
+          "grade starts as 'B' and is printed.",
+          "grade = 'A'; replaces the character, so the second line prints A."
+        ]
+      },
+      "visual": {
+        "code": [
+          "char grade = 'B';",
+          "cout << \"Grade: \" << grade;",
+          "grade = 'A';",
+          "cout << \"Improved grade: \" << grade;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "grade",
+            "type": "char",
+            "value": "'B'",
+            "explanation": "grade is a char, a 1-byte box that holds exactly one character: 'B'."
+          },
+          {
+            "line": 2,
+            "action": "output",
+            "text": "Grade: B",
+            "explanation": "cout prints the character stored in grade."
+          },
+          {
+            "line": 3,
+            "action": "assign",
+            "name": "grade",
+            "value": "'A'",
+            "explanation": "The assignment replaces 'B' with 'A'."
+          },
+          {
+            "line": 4,
+            "action": "output",
+            "text": "Improved grade: A",
+            "explanation": "cout now prints the new value."
+          }
+        ]
+      },
+      "practice": {
+        "question": "Which is a valid char initialization?",
+        "options": [
+          {
+            "id": "a",
+            "text": "char letter = \"Y\";"
+          },
+          {
+            "id": "b",
+            "text": "char letter = 'Y';"
+          },
+          {
+            "id": "c",
+            "text": "char letter = 'Yes';"
+          },
+          {
+            "id": "d",
+            "text": "char letter = Y;"
+          }
+        ],
+        "answer": "b",
+        "explanation": "A char holds one character written in single quotes, like 'Y'. \"Y\" is a string literal, 'Yes' contains more than one character, and Y without quotes would be treated as a variable name."
+      }
+    },
+    {
+      "slug": "bool",
+      "title": "Data type: bool",
+      "explanation": [
+        "bool stores one of two values: true or false. It is used for conditions and yes/no information.",
+        "A bool typically uses 1 byte.",
+        "By default cout prints true as 1 and false as 0. Sending boolalpha to cout first makes it print the words true and false."
+      ],
+      "syntax": "bool name = true;",
+      "example": {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    bool isStudent = true;\n    bool hasGraduated = false;\n    cout << isStudent << \" \" << hasGraduated << endl;\n    cout << boolalpha << isStudent << endl;\n    return 0;\n}",
+        "output": "1 0\ntrue",
+        "explanation": [
+          "Without boolalpha, true is printed as 1 and false as 0.",
+          "After boolalpha, cout prints the word true."
+        ]
+      },
+      "visual": {
+        "code": [
+          "bool isStudent = true;",
+          "bool hasGraduated = false;",
+          "cout << isStudent << \" \" << hasGraduated;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "isStudent",
+            "type": "bool",
+            "value": "true",
+            "explanation": "isStudent is a bool holding true."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "hasGraduated",
+            "type": "bool",
+            "value": "false",
+            "explanation": "hasGraduated is a bool holding false."
+          },
+          {
+            "line": 3,
+            "action": "output",
+            "text": "1 0",
+            "explanation": "By default cout prints true as 1 and false as 0."
+          }
+        ]
+      },
+      "practice": {
+        "question": "bool ready = false;\ncout << ready;\nWhat does this print?",
+        "options": [
+          {
+            "id": "a",
+            "text": "false"
+          },
+          {
+            "id": "b",
+            "text": "0"
+          },
+          {
+            "id": "c",
+            "text": "1"
+          },
+          {
+            "id": "d",
+            "text": "Nothing"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Without boolalpha, cout prints false as 0 and true as 1."
+      }
+    },
+    {
+      "slug": "string",
+      "title": "Data type: string",
+      "explanation": [
+        "string stores a sequence of characters, such as a word or a sentence. It is not a built-in type: it comes from the C++ standard library, so you include the <string> header (its full name is std::string).",
+        "String literals are written in double quotes.",
+        "Strings can be joined with + and their number of characters is given by .length(). A string's memory use grows with its text, so the visualizer shows its size as variable."
+      ],
+      "syntax": "#include <string>\nstring name = \"text\";",
+      "example": {
+        "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string firstName = \"Amina\";\n    string greeting = \"Hello, \" + firstName + \"!\";\n    cout << greeting << endl;\n    cout << \"Length: \" << greeting.length() << endl;\n    return 0;\n}",
+        "output": "Hello, Amina!\nLength: 13",
+        "explanation": [
+          "+ joins the pieces of text into \"Hello, Amina!\", which is stored in greeting.",
+          "greeting.length() counts every character, including the comma, the space and the exclamation mark: 13."
+        ]
+      },
+      "visual": {
+        "code": [
+          "string firstName = \"Amina\";",
+          "string greeting = \"Hello, \" + firstName + \"!\";",
+          "cout << greeting;"
+        ],
+        "steps": [
+          {
+            "line": 1,
+            "action": "declare",
+            "name": "firstName",
+            "type": "string",
+            "value": "\"Amina\"",
+            "explanation": "firstName is a string holding the text \"Amina\"."
+          },
+          {
+            "line": 2,
+            "action": "declare",
+            "name": "greeting",
+            "type": "string",
+            "value": "\"Hello, Amina!\"",
+            "explanation": "+ joins \"Hello, \", the value of firstName and \"!\" into one string."
+          },
+          {
+            "line": 3,
+            "action": "output",
+            "text": "Hello, Amina!",
+            "explanation": "cout prints the text stored in greeting, without the quotes."
+          }
+        ]
+      },
+      "practice": {
+        "question": "Which header should you include to use string?",
+        "options": [
+          {
+            "id": "a",
+            "text": "<iostream>"
+          },
+          {
+            "id": "b",
+            "text": "<string>"
+          },
+          {
+            "id": "c",
+            "text": "<char>"
+          },
+          {
+            "id": "d",
+            "text": "<text>"
+          }
+        ],
+        "answer": "b",
+        "explanation": "std::string is declared in the <string> header. <iostream> is for input and output, and <char> and <text> are not standard headers."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "var-q1",
+      "type": "multiple_choice",
+      "prompt": "Which data type is most suitable for storing whether a light is switched on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "int"
+        },
+        {
+          "id": "b",
+          "text": "char"
+        },
+        {
+          "id": "c",
+          "text": "bool"
+        },
+        {
+          "id": "d",
+          "text": "string"
+        }
+      ],
+      "answer": "c",
+      "explanation": "A light is either on or off, which matches bool's two values, true and false. int and string could be made to work but waste memory and make the meaning less clear; char holds a single character."
+    },
+    {
+      "id": "var-q2",
+      "type": "multiple_choice",
+      "prompt": "Which statement correctly declares and initializes a variable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "int 1count = 5;"
+        },
+        {
+          "id": "b",
+          "text": "count int = 5;"
+        },
+        {
+          "id": "c",
+          "text": "int count = 5;"
+        },
+        {
+          "id": "d",
+          "text": "int count == 5;"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The type comes first, then the name, then = and the value. 1count starts with a digit, count int has the type in the wrong place, and == is the comparison operator, not assignment."
+    },
+    {
+      "id": "var-q3",
+      "type": "multiple_choice",
+      "prompt": "Which of these types typically stores decimal numbers with the most precision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "int"
+        },
+        {
+          "id": "b",
+          "text": "float"
+        },
+        {
+          "id": "c",
+          "text": "double"
+        },
+        {
+          "id": "d",
+          "text": "char"
+        }
+      ],
+      "answer": "c",
+      "explanation": "double typically uses 8 bytes and is accurate to about 15 to 16 significant digits, while float is accurate to about 6 to 7. int and char cannot store fractional values."
+    },
+    {
+      "id": "var-q4",
+      "type": "predict_output",
+      "prompt": "What does this code print?",
+      "code": "int a = 5;\na = a + 3;\ncout << a;",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "53"
+        },
+        {
+          "id": "d",
+          "text": "a + 3"
+        }
+      ],
+      "answer": "b",
+      "explanation": "a + 3 is evaluated using the current value 5, giving 8, which replaces the old value. cout prints the value, not the expression, and 5 and 3 are added, not joined."
+    },
+    {
+      "id": "var-q5",
+      "type": "predict_output",
+      "prompt": "What does this code print?",
+      "code": "int total = 7 / 2;\ncout << total;",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.5"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "answer": "b",
+      "explanation": "7 and 2 are both int, so integer division discards the fractional part: 7 / 2 is 3. It is not rounded up to 4."
+    },
+    {
+      "id": "var-q6",
+      "type": "predict_output",
+      "prompt": "What does this code print?",
+      "code": "bool isStudent = true;\ncout << isStudent;",
+      "options": [
+        {
+          "id": "a",
+          "text": "true"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "isStudent"
+        }
+      ],
+      "answer": "b",
+      "explanation": "By default cout prints true as 1 and false as 0. It prints the word true only after cout << boolalpha."
+    },
+    {
+      "id": "var-q7",
+      "type": "identify_type",
+      "prompt": "Which data type should store the value 'Z' (in single quotes)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "char"
+        },
+        {
+          "id": "b",
+          "text": "string"
+        },
+        {
+          "id": "c",
+          "text": "int"
+        },
+        {
+          "id": "d",
+          "text": "bool"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Single quotes surround a single character literal, which is a char. A string literal would use double quotes: \"Z\"."
+    },
+    {
+      "id": "var-q8",
+      "type": "identify_type",
+      "prompt": "Which data type should store the value \"Nairobi\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "char"
+        },
+        {
+          "id": "b",
+          "text": "string"
+        },
+        {
+          "id": "c",
+          "text": "double"
+        },
+        {
+          "id": "d",
+          "text": "bool"
+        }
+      ],
+      "answer": "b",
+      "explanation": "\"Nairobi\" is a sequence of characters in double quotes, so it needs a string. A char can only hold one character."
+    },
+    {
+      "id": "var-q9",
+      "type": "identify_type",
+      "prompt": "In C++, what is the type of the literal 3.75 (with no suffix)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "float"
+        },
+        {
+          "id": "b",
+          "text": "double"
+        },
+        {
+          "id": "c",
+          "text": "int"
+        },
+        {
+          "id": "d",
+          "text": "char"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Decimal literals without a suffix are double by default. 3.75f would be a float, and an int literal has no decimal point."
+    }
+  ]
+}
