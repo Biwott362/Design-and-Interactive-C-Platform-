@@ -97,6 +97,11 @@ code {
   padding: 4.5rem 0;
 }
 
+/* Keep anchor targets below the sticky header. */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .section--alt {
   background: var(--color-bg-alt);
 }
@@ -166,6 +171,13 @@ code {
 @media (max-width: 600px) {
   .section {
     padding: 3rem 0;
+  }
+}
+
+/* The header wraps onto two rows on narrow screens. */
+@media (max-width: 640px) {
+  section[id] {
+    scroll-margin-top: 7.5rem;
   }
 }
 
