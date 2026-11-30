@@ -127,7 +127,7 @@ cd frontend && npm run lint && npm run build
 |                     | `FLASK_RUN_HOST`    | `127.0.0.1`             | Host for `python run.py`                |
 |                     | `FLASK_RUN_PORT`    | `5000`                  | Port for `python run.py`                |
 | `frontend/.env.local` | `VITE_BACKEND_URL` | `http://127.0.0.1:5000` | Target of the Vite `/api` proxy        |
-|                     | `VITE_API_BASE_URL` | empty (same origin)     | API base URL used by the browser        |
+|                     | `VITE_API_BASE_URL` | empty (same origin)     | API base URL used by the browser (must be same-origin; CORS is not enabled) |
 
 ## Roadmap
 
