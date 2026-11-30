@@ -20,12 +20,20 @@ async function request(path, { timeoutMs = DEFAULT_TIMEOUT_MS, ...options } = {}
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   let response
+  let data = null
   try {
     response = await fetch(`${API_BASE_URL}/api${path}`, {
       headers: { Accept: 'application/json', ...options.headers },
       ...options,
       signal: controller.signal,
     })
+    const contentType = response.headers.get('content-type') || ''
+    if (contentType.includes('application/json')) {
+      data = await response.json().catch((error) => {
+        if (error.name === 'AbortError') throw error
+        return null
+      })
+    }
   } catch (error) {
     const message =
       error.name === 'AbortError'
@@ -34,12 +42,6 @@ async function request(path, { timeoutMs = DEFAULT_TIMEOUT_MS, ...options } = {}
     throw new ApiError(message)
   } finally {
     clearTimeout(timer)
-  }
-
-  let data = null
-  const contentType = response.headers.get('content-type') || ''
-  if (contentType.includes('application/json')) {
-    data = await response.json().catch(() => null)
   }
 
   if (!response.ok) {
