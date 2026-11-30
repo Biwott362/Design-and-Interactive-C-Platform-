@@ -1,0 +1,18 @@
+.site-footer {
+  padding: 2rem 0;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.site-footer__inner p {
+  margin: 0.25rem 0;
+}
+
+.site-footer strong {
+  color: #fff;
+}
+
+.site-footer__meta {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
