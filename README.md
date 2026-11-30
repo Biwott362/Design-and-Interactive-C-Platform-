@@ -85,7 +85,43 @@ npm run dev
 ```
 
 Open <http://localhost:5173>. During development Vite forwards every `/api/*` request to the
-Flask server, so the frontend and backend share an origin and no CORS configuration is needed.
+Flask server on port 5000. **Flask must be running**; otherwise the proxy answers `502` and the
+System status panel shows "Backend is not reachable" (it re-checks every 10 seconds).
+Flask also sends CORS headers for the origins in `CORS_ORIGINS`, so the frontend can call it
+directly by setting `VITE_API_BASE_URL=http://127.0.0.1:5000` in `frontend/.env.local`.
+
+### Windows 11 (PowerShell)
+
+Terminal 1 – backend:
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe run.py
+```
+
+Terminal 2 – frontend:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Calling `.venv\Scripts\python.exe` directly avoids the PowerShell execution-policy error that
+`Activate.ps1` can raise. If `py` is not found, install Python from python.org (tick
+"Add python.exe to PATH") or use `python` instead.
+
+### Troubleshooting "Backend is not reachable"
+
+1. Make sure the backend terminal shows `Running on http://127.0.0.1:5000`.
+2. Open <http://127.0.0.1:5000/api/health> in the browser; it should return JSON with `"status": "ok"`.
+3. `ModuleNotFoundError: No module named 'flask'` means the dependencies were installed into a
+   different Python; rerun the `pip install` command above with `.venv\Scripts\python.exe`.
+4. If port 5000 is in use, set `FLASK_RUN_PORT=5001` in `backend/.env` and
+   `VITE_BACKEND_URL=http://127.0.0.1:5001` in `frontend/.env.local`, then restart both servers.
 
 ## API
 
@@ -124,10 +160,11 @@ cd frontend && npm run lint && npm run build
 | `backend/.env`      | `CODEABLE_ENV`      | `development`           | `development`, `testing` or `production` |
 |                     | `SECRET_KEY`        | dev-only value          | Flask secret key                        |
 |                     | `DATABASE_PATH`     | `codeable.db`           | SQLite file (relative to `instance/`)   |
+|                     | `CORS_ORIGINS`      | `http://localhost:5173,http://127.0.0.1:5173` | Origins allowed to call the API directly |
 |                     | `FLASK_RUN_HOST`    | `127.0.0.1`             | Host for `python run.py`                |
 |                     | `FLASK_RUN_PORT`    | `5000`                  | Port for `python run.py`                |
 | `frontend/.env.local` | `VITE_BACKEND_URL` | `http://127.0.0.1:5000` | Target of the Vite `/api` proxy        |
-|                     | `VITE_API_BASE_URL` | empty (same origin)     | API base URL used by the browser (must be same-origin; CORS is not enabled) |
+|                     | `VITE_API_BASE_URL` | empty (same origin)     | API base URL used by the browser        |
 
 ## Roadmap
 

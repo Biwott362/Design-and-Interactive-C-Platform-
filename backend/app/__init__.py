@@ -6,6 +6,7 @@ from flask import Flask
 load_dotenv()
 
 from . import db  # noqa: E402
+from .cors import init_cors  # noqa: E402
 from .config import get_config  # noqa: E402
 from .errors import register_error_handlers  # noqa: E402
 from .routes import register_blueprints  # noqa: E402
@@ -24,6 +25,7 @@ def create_app(config_name=None, overrides=None):
     app.json.sort_keys = False
 
     db.init_app(app)
+    init_cors(app)
     register_error_handlers(app)
     register_blueprints(app)
     return app

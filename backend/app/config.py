@@ -14,6 +14,14 @@ class Config:
     API_VERSION = "0.1.0"
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key")
     DATABASE_PATH = os.environ.get("DATABASE_PATH", "codeable.db")
+    # Browser origins allowed to call the API directly (comma-separated).
+    CORS_ORIGINS = [
+        origin.strip()
+        for origin in os.environ.get(
+            "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        ).split(",")
+        if origin.strip()
+    ]
     TESTING = False
     DEBUG = False
 

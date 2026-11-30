@@ -4,10 +4,14 @@ import './BackendStatus.css'
 
 const STATUS_TEXT = {
   loading: 'Checking server connection…',
-  ok: 'Backend is running and the database is connected.',
+  ok: 'Backend is online and the database is connected.',
   degraded: 'Backend is running, but the database is unavailable.',
   error: 'Backend is not reachable.',
 }
+
+// While the backend is unreachable or degraded, re-check periodically so the
+// status updates on its own once Flask starts.
+const RECHECK_INTERVAL_MS = 10000
 
 function BackendStatus() {
   const [state, setState] = useState({ status: 'loading', data: null, error: null })
@@ -35,6 +39,20 @@ function BackendStatus() {
       cancelled = true
     }
   }, [fetchHealth])
+
+  useEffect(() => {
+    if (state.status !== 'error' && state.status !== 'degraded') return undefined
+    let cancelled = false
+    const timer = setTimeout(() => {
+      fetchHealth().then((result) => {
+        if (!cancelled) setState(result)
+      })
+    }, RECHECK_INTERVAL_MS)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [state, fetchHealth])
 
   const handleRetry = async () => {
     setState({ status: 'loading', data: null, error: null })
@@ -74,7 +92,8 @@ function BackendStatus() {
             {status === 'error' && (
               <p className="status-card__hint">
                 {error} Start the Flask server with <code>python run.py</code> in the{' '}
-                <code>backend</code> folder.
+                <code>backend</code> folder. This panel re-checks automatically every{' '}
+                {RECHECK_INTERVAL_MS / 1000} seconds.
               </p>
             )}
           </div>
