@@ -22,6 +22,8 @@ class Config:
         ).split(",")
         if origin.strip()
     ]
+    # Minimum quiz score (percent) for a module to count as completed.
+    QUIZ_PASS_PERCENTAGE = 70
     TESTING = False
     DEBUG = False
 

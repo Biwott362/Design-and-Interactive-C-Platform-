@@ -1,6 +1,7 @@
 /**
  * Learning modules planned for CodeAble.
  * `available` stays false until a module is actually implemented.
+ * The Learn C++ dashboard loads full module details from the API.
  */
 const modules = [
   {
@@ -8,7 +9,8 @@ const modules = [
     title: 'Variables & Data Types',
     description: 'Store values in memory and see how int, double, char, bool and string differ.',
     icon: 'x = 5',
-    available: false,
+    available: true,
+    to: '/learn/variables',
   },
   {
     id: 'decisions',

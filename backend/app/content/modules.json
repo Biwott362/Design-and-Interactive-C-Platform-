@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "variables",
+    "title": "Variables & Data Types",
+    "description": "Store values in memory and see how int, float, double, char, bool and string differ.",
+    "icon": "x = 5",
+    "difficulty": "Beginner",
+    "objectives": [
+      "Explain what a variable is and how it is stored in memory",
+      "Declare, initialize and update variables using correct C++ syntax",
+      "Choose a suitable data type: int, float, double, char, bool or string",
+      "Predict the output of short programs that use variables"
+    ],
+    "lesson_file": "variables.json"
+  },
+  {
+    "slug": "decisions",
+    "title": "Decision Making",
+    "description": "Follow program flow through if, else if, else and switch statements.",
+    "icon": "if ( )",
+    "difficulty": "Beginner",
+    "objectives": [
+      "Write conditions using relational and logical operators",
+      "Use if, else if and else to choose between paths",
+      "Use switch to select from several fixed cases"
+    ]
+  },
+  {
+    "slug": "loops",
+    "title": "Loops",
+    "description": "Watch for, while and do-while loops repeat step by step.",
+    "icon": "for",
+    "difficulty": "Beginner",
+    "objectives": [
+      "Trace for, while and do-while loops iteration by iteration",
+      "Choose the right loop for a counting or condition-based task",
+      "Recognise and avoid infinite loops"
+    ]
+  },
+  {
+    "slug": "functions",
+    "title": "Functions",
+    "description": "Understand parameters, return values and the call stack.",
+    "icon": "f( )",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Define and call functions with parameters and return values",
+      "Explain pass-by-value and pass-by-reference",
+      "Follow how the call stack changes during function calls"
+    ]
+  },
+  {
+    "slug": "arrays",
+    "title": "Arrays",
+    "description": "Visualise indexed storage and traverse arrays element by element.",
+    "icon": "[ ]",
+    "difficulty": "Intermediate",
+    "objectives": [
+      "Declare and initialize arrays",
+      "Access elements by index and avoid out-of-bounds errors",
+      "Traverse an array with a loop to compute totals and find values"
+    ]
+  },
+  {
+    "slug": "debugging",
+    "title": "Basic Debugging",
+    "description": "Learn to read compiler errors and find common logic mistakes.",
+    "icon": "bug",
+    "difficulty": "Beginner",
+    "objectives": [
+      "Read and interpret common compiler error messages",
+      "Distinguish syntax, runtime and logic errors",
+      "Trace a program by hand to locate a bug"
+    ]
+  }
+]

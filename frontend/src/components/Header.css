@@ -60,3 +60,30 @@
   color: var(--color-primary);
   background: var(--color-primary-soft);
 }
+
+.site-nav a.active {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-weight: 600;
+}
+
+/* On narrow screens the navigation wraps under the brand, so the header scrolls
+   away with the page instead of covering content. */
+@media (max-width: 640px) {
+  .site-header {
+    position: static;
+  }
+
+  .site-header__inner {
+    padding: 0.5rem 0;
+  }
+
+  .site-header nav {
+    width: 100%;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.95rem;
+  }
+}

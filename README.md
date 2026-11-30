@@ -6,8 +6,10 @@ CodeAble is a browser-based platform that helps beginner programmers understand 
 C++ concepts through structured explanations, visual simulations, guided code tracing and
 exercises, with accessibility features for learners with different needs.
 
-> **Status:** project foundation (stage 1). The landing page, the Flask API with a health check,
-> and the SQLite setup work. The learning modules have not been implemented yet.
+> **Status:** stage 2. The landing page, navigation, learning dashboard and the complete
+> **Variables & Data Types** module (lessons, interactive variable visualizer, practice questions
+> and a graded quiz) work. The other five modules, accessibility settings and learner accounts
+> are not implemented yet and are labelled "Coming soon".
 
 ## Tech stack
 
@@ -28,8 +30,12 @@ examples and a deterministic code-tracing engine.
 │   ├── app/
 │   │   ├── __init__.py      Application factory (create_app)
 │   │   ├── config.py        Environment-based configuration
+│   │   ├── content/         Lesson and quiz content (JSON), seeded into SQLite on start-up
+│   │   ├── content.py       Content loading, validation and seeding
+│   │   ├── cors.py          CORS allow-list for direct browser calls
 │   │   ├── db.py            SQLite connection helpers + `init-db` CLI command
 │   │   ├── errors.py        JSON error handlers
+│   │   ├── progress.py      Learning status derived from quiz attempts
 │   │   ├── schema.sql       Database schema
 │   │   └── routes/          API blueprints (mounted under /api)
 │   ├── instance/            SQLite database file (generated, git-ignored)
@@ -40,10 +46,13 @@ examples and a deterministic code-tracing engine.
 ├── frontend/                React single-page app
 │   ├── public/
 │   ├── src/
-│   │   ├── components/      Reusable UI components
-│   │   ├── data/            Static content (modules, features)
+│   │   ├── components/      Reusable UI components (lesson/, quiz/, visualizer/)
+│   │   ├── data/            Static landing-page content and status labels
+│   │   ├── hooks/           Data-loading hook (useApiResource)
+│   │   ├── pages/           One component per route (Home, Learn, Module, Practice, ...)
 │   │   ├── services/api.js  API client
 │   │   ├── styles/          Global styles and design tokens
+│   │   ├── visualizer/      Deterministic tracing engine (no UI) + unit tests
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
@@ -125,9 +134,19 @@ Calling `.venv\Scripts\python.exe` directly avoids the PowerShell execution-poli
 
 ## API
 
-| Method | Endpoint      | Description                                     |
-| ------ | ------------- | ----------------------------------------------- |
-| GET    | `/api/health` | Backend and database status (200 OK / 503 degraded) |
+| Method | Endpoint                              | Description                                               |
+| ------ | ------------------------------------- | --------------------------------------------------------- |
+| GET    | `/api/health`                         | Backend and database status (200 OK / 503 degraded)       |
+| GET    | `/api/modules`                        | All six modules with objectives, difficulty and status    |
+| GET    | `/api/modules/<slug>`                 | Lesson sections and visualizer program (404 if not built) |
+| GET    | `/api/modules/<slug>/quiz`            | Quiz questions **without** answers                        |
+| POST   | `/api/modules/<slug>/quiz/attempts`   | Body `{"answers": {"var-q1": "c", ...}}`; graded on the server, returns score, feedback and explanations, and stores the attempt (201) |
+| GET    | `/api/progress`                       | Per-module status, best score and recent quiz attempts    |
+
+Learning status is computed from stored quiz attempts: `not_started`, `in_progress`, or
+`completed` once a quiz score reaches `QUIZ_PASS_PERCENTAGE` (70%). Modules that are not built
+yet are `coming_soon`. There are no learner accounts yet, so progress belongs to the local
+installation.
 
 Example response:
 
@@ -136,7 +155,7 @@ Example response:
   "status": "ok",
   "service": "CodeAble API",
   "version": "0.1.0",
-  "database": { "status": "connected", "schema_version": 1 },
+  "database": { "status": "connected", "schema_version": 2 },
   "timestamp": "2026-11-30T21:51:17.350123+00:00"
 }
 ```
@@ -149,9 +168,23 @@ Errors are returned as JSON: `{"error": {"code": 404, "name": "Not Found", "mess
 # Backend tests
 cd backend && python -m pytest
 
-# Frontend lint and production build
-cd frontend && npm run lint && npm run build
+# Frontend tracing-engine tests, lint and production build
+cd frontend && npm test && npm run lint && npm run build
 ```
+
+## Adding a learning module
+
+The Variables & Data Types module is the template for the other five:
+
+1. Write `backend/app/content/<module>.json` with `visualizer`, `sections` and `quiz`, following
+   `variables.json`. Each section has `explanation`, `syntax`, `example`, `visual` (a trace
+   program) and `practice`.
+2. Add `"lesson_file": "<module>.json"` to that module in `backend/app/content/modules.json`.
+3. Restart Flask. The content is validated (trace steps, literals, answers) and seeded into
+   SQLite; invalid content stops start-up with a message naming the problem.
+4. Trace programs use `declare`, `assign` and `output` steps, which the frontend engine in
+   `frontend/src/visualizer/variableTrace.js` turns into visual states. Later modules (loops,
+   arrays, functions) will add new step types to this engine.
 
 ## Environment variables
 
@@ -169,9 +202,9 @@ cd frontend && npm run lint && npm run build
 ## Roadmap
 
 1. Project foundation (done)
-2. Learning dashboard and module page layout
-3. Variables & data types, decision making, loops, functions, arrays, basic debugging
-4. Interactive C++ code visualiser (deterministic tracing engine)
-5. Exercises and quizzes with immediate feedback
+2. Learning dashboard, navigation and the Variables & Data Types module with visualizer and quiz (done)
+3. Decision making, loops, functions, arrays, basic debugging
+4. Extend the tracing engine for control flow, arrays and function calls
+5. More exercise types
 6. Accessibility settings (text-to-speech, font size, contrast)
 7. Learner progress tracking

@@ -174,10 +174,10 @@ section[id] {
   }
 }
 
-/* The header wraps onto two rows on narrow screens. */
+/* The header is not sticky on narrow screens (see Header.css). */
 @media (max-width: 640px) {
   section[id] {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 0.5rem;
   }
 }
 
@@ -192,4 +192,16 @@ section[id] {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

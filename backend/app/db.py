@@ -10,6 +10,8 @@ import sqlite3
 import click
 from flask import current_app, g
 
+from .content import seed_content
+
 
 def resolve_database_path(app):
     """Return an absolute path for the configured SQLite database file."""
@@ -38,10 +40,11 @@ def close_db(_exception=None):
 
 
 def init_db():
-    """Create tables defined in schema.sql (safe to run repeatedly)."""
+    """Create tables from schema.sql and seed learning content (safe to run repeatedly)."""
     db = get_db()
     with current_app.open_resource("schema.sql") as schema_file:
         db.executescript(schema_file.read().decode("utf-8"))
+    seed_content(db)
     db.commit()
 
 

@@ -33,7 +33,6 @@
 }
 
 .module-card__description {
-  flex: 1;
   margin: 0;
   color: var(--color-text-muted);
 }
@@ -54,4 +53,55 @@
 .badge--success {
   background: #dcfce7;
   color: #166534;
+}
+
+.badge--info {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+}
+
+.badge--warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.module-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.module-card__meta dt {
+  margin-bottom: 0.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.module-card__meta dd {
+  margin: 0;
+}
+
+.module-card__subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.module-card__objectives {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.module-card__objectives li + li {
+  margin-top: 0.25rem;
+}
+
+.module-card__action {
+  margin-top: auto;
+  align-self: flex-start;
 }

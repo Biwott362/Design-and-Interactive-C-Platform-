@@ -58,3 +58,28 @@ async function request(path, { timeoutMs = DEFAULT_TIMEOUT_MS, ...options } = {}
 export function getHealth() {
   return request('/health')
 }
+
+export function getModules() {
+  return request('/modules')
+}
+
+export function getModule(slug) {
+  return request(`/modules/${encodeURIComponent(slug)}`)
+}
+
+export function getQuiz(slug) {
+  return request(`/modules/${encodeURIComponent(slug)}/quiz`)
+}
+
+/** answers: { questionId: optionId }. Graded by the server, which returns feedback and score. */
+export function submitQuiz(slug, answers) {
+  return request(`/modules/${encodeURIComponent(slug)}/quiz/attempts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers }),
+  })
+}
+
+export function getProgress() {
+  return request('/progress')
+}

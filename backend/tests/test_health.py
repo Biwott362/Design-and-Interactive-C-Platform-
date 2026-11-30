@@ -9,7 +9,7 @@ def test_health_reports_ok(client):
     data = response.get_json()
     assert data["status"] == "ok"
     assert data["service"] == "CodeAble API"
-    assert data["database"] == {"status": "connected", "schema_version": 1}
+    assert data["database"] == {"status": "connected", "schema_version": 2}
     assert "timestamp" in data
 
 
